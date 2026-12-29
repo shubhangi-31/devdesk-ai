@@ -4,6 +4,7 @@ package com.devdesk.ai.config;
 import com.mongodb.client.MongoClient;
 import com.mongodb.client.MongoClients;
 import org.springframework.ai.embedding.EmbeddingModel;
+import org.springframework.ai.transformer.splitter.TokenTextSplitter;
 import org.springframework.ai.vectorstore.VectorStore;
 import org.springframework.ai.vectorstore.mongodb.atlas.MongoDBAtlasVectorStore;
 import org.springframework.beans.factory.annotation.Qualifier;
@@ -57,6 +58,16 @@ public class AtlasVectorStoreConfig {
                 .collectionName("knowledge_vectors")
                 .vectorIndexName("knowledge_vector_index")
                 .initializeSchema(true)
+                .build();
+    }
+    @Bean
+    public TokenTextSplitter tokenTextSplitter() {
+        return TokenTextSplitter.builder()
+                .withChunkSize(800)
+                .withMinChunkSizeChars(350)
+                .withMinChunkLengthToEmbed(10)
+                .withMaxNumChunks(100)
+                .withKeepSeparator(true)
                 .build();
     }
 }

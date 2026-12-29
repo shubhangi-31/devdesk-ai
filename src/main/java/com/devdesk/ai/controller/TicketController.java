@@ -7,6 +7,8 @@ import com.devdesk.ai.entity.TicketPriority;
 import com.devdesk.ai.entity.TicketStatus;
 import com.devdesk.ai.service.TicketService;
 
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Sort;
@@ -16,6 +18,10 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
+@Tag(
+        name = "Ticket Management",
+        description = "APIs for creating, retrieving, updating and deleting tickets"
+)
 @RestController
 @RequestMapping("/api/tickets")
 public class TicketController {
@@ -26,6 +32,10 @@ public class TicketController {
         this.ticketService = ticketService;
     }
 
+    @Operation(
+            summary = "Create a ticket",
+            description = "Creates a new support ticket"
+    )
     @PostMapping
     public ResponseEntity<TicketResponse> createTicket(
             @Valid @RequestBody CreateTicketRequest request) {
@@ -37,6 +47,10 @@ public class TicketController {
                 .body(createdTicket);
     }
 
+    @Operation(
+            summary = "Retrieve all tickets",
+            description = "Fetches all tickets available in the system, including their details, priority, status and creation timestamp."
+    )
     @GetMapping
     public ResponseEntity<List<TicketResponse>> getAllTickets() {
 
@@ -45,6 +59,10 @@ public class TicketController {
         return ResponseEntity.ok(tickets);
     }
 
+    @Operation(
+            summary = "Retrieve ticket by ID",
+            description = "Fetches the details of a specific ticket using its unique ticket ID. Returns a 404 response if the ticket does not exist."
+    )
     @GetMapping("/{id}")
     public ResponseEntity<TicketResponse> getTicketById(
             @PathVariable String id) {
@@ -54,6 +72,10 @@ public class TicketController {
         return ResponseEntity.ok(ticket);
     }
 
+    @Operation(
+            summary = "Update an existing ticket",
+            description = "Updates the details of an existing ticket, including its title, description, category and priority, using the ticket ID."
+    )
     @PutMapping("/{id}")
     public ResponseEntity<TicketResponse> updateTicket(
             @PathVariable String id,
@@ -65,6 +87,10 @@ public class TicketController {
         return ResponseEntity.ok(updatedTicket);
     }
 
+    @Operation(
+            summary = "Delete a ticket",
+            description = "Permanently deletes a ticket from the system using its unique ticket ID. Returns a 404 response if the ticket does not exist."
+    )
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deleteTicket(@PathVariable String id) {
 
@@ -73,6 +99,10 @@ public class TicketController {
         return ResponseEntity.noContent().build();
     }
 
+    @Operation(
+            summary = "Search and filter tickets",
+            description = "Searches tickets using optional filters such as status, priority and category. Supports pagination and sorting to retrieve specific ticket records efficiently."
+    )
     @GetMapping("/search")
     public ResponseEntity<Page<TicketResponse>> searchTickets(
 
