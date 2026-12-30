@@ -1,0 +1,17 @@
+services:
+  devdesk-ai:
+    build:
+      context: .
+      dockerfile: Dockerfile
+
+    container_name: devdesk-ai
+
+    ports:
+      - "8080:8080"
+
+    environment:
+      GEMINI_API_KEY: ${GEMINI_API_KEY}
+      DEV_DESK_ATLAS_URI: ${DEV_DESK_ATLAS_URI}
+      SPRING_DATA_MONGODB_URI: mongodb://host.docker.internal:27017/test
+
+    restart: unless-stopped
